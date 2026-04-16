@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>I love u adit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffe4ef, #ffd5e4);
+            min-height: 100vh;
+            overflow-x: hidden;
+            overflow-y: hidden;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #f8bbd0;
+            font-size: 20px;
+            animation: floatBg 10s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes floatBg {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Landing Page */
+        .landing-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffe0ec, #ffd5e4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+        }
+
+        .landing-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            border-radius: 2rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #b83b5e;
+            margin-bottom: 1rem;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #f9a8d4, #f48fb1);
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: transform 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-start:hover {
+            transform: scale(1.05);
+        }
+
+        /* Game Page - Fullscreen */
+        .game-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, #fff5f8, #ffe0ea);
+            display: none;
+            flex-direction: column;
+            z-index: 20;
+        }
+
+        .game-header {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 25;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 0 15px;
+        }
+
+        .score {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #d14b6e;
+            background: rgba(255, 255, 255, 0.9);
+            display: inline-block;
+            padding: 0.3rem 1.5rem;
+            border-radius: 60px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            pointer-events: auto;
+        }
+
+        .timer {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #d14b6e;
+            background: rgba(255, 255, 255, 0.9);
+            display: inline-block;
+            padding: 0.3rem 1.5rem;
+            border-radius: 60px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+            pointer-events: auto;
+            font-family: monospace;
+        }
+
+        .timer.warning {
+            background: rgba(255, 100, 100, 0.9);
+            color: white;
+            animation: blink 0.5s ease-in-out;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .game-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+        }
+
+        #gameContainer {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .love-item {
+            position: absolute;
+            font-size: 45px;
+            cursor: crosshair;
+            pointer-events: auto;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.2));
+            animation: loveAppear 0.2s ease-out;
+            transition: transform 0.05s;
+        }
+
+        .love-item:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes loveAppear {
+            0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .game-footer {
+            position: fixed;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        .btn-ulangi {
+            background: linear-gradient(135deg, #f9a8d4, #f48fb1);
+            border: none;
+            padding: 12px 35px;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            pointer-events: auto;
+            transition: transform 0.2s;
+        }
+
+        .btn-ulangi:hover {
+            transform: scale(1.05);
+        }
+
+        .game-info {
+            color: #b14d6e;
+            font-weight: 600;
+            background: rgba(255,255,255,0.8);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(4px);
+            margin-top: 8px;
+        }
+
+        /* Surprise Page - Card lebih besar dengan animasi */
+        .surprise-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffeef4, #ffe0ec);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+        }
+
+        .surprise-card {
+            background: rgba(255, 248, 250, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 3rem;
+            padding: 3rem 2.5rem;
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255,255,255,0.5);
+            animation: cardGlow 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes cardGlow {
+            0% { box-shadow: 0 30px 60px rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.5); }
+            50% { box-shadow: 0 30px 80px rgba(184,59,94,0.3); border-color: #f9a8d4; }
+            100% { box-shadow: 0 30px 60px rgba(0,0,0,0.2); border-color: rgba(255,255,255,0.5); }
+        }
+
+        .photo-frame {
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            animation: photoGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes photoGlow {
+            0% { box-shadow: 0 15px 35px rgba(0,0,0,0.2); border-color: white; }
+            50% { box-shadow: 0 15px 50px rgba(249,168,212,0.6); border-color: #f9a8d4; }
+            100% { box-shadow: 0 15px 35px rgba(0,0,0,0.2); border-color: white; }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-frame img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Tulisan Halo Pangerankuuu */
+        .halo-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #b83b5e;
+            margin-bottom: 0.5rem;
+            animation: textPop 1s ease-out, textPulse 1.5s ease-in-out infinite 1s;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        @keyframes textPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes textPulse {
+            0%, 100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+            50% { text-shadow: 0 0 15px #f9a8d4, 2px 2px 4px rgba(0,0,0,0.1); }
+        }
+
+        /* Subtitle */
+        .subtitle-text {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            color: #c96f8c;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-letter {
+            background: linear-gradient(135deg, #ffe1ec, #ffd0e0);
+            border-radius: 60px;
+            padding: 1.2rem 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            border: 2px solid #fbc4d8;
+            margin: 1rem auto;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            position: relative;
+            animation: bounceBtn 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounceBtn {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .btn-letter:hover {
+            transform: translateY(-5px) scale(1.05);
+            animation: none;
+        }
+
+        .btn-letter i {
+            font-size: 2rem;
+        }
+
+        /* Hiasan bintang di sekitar */
+        .star-decoration {
+            position: absolute;
+            font-size: 1rem;
+            color: #f9a8d4;
+            animation: starTwinkle 1.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #f9a8d4;
+            border-top-color: #b83b5e;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Modal Surat */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 2rem;
+            max-width: 500px;
+            width: 90%;
+            padding: 2rem;
+            text-align: center;
+            animation: modalPop 0.3s ease;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #b83b5e;
+            margin-bottom: 1rem;
+        }
+
+        .modal-message {
+            font-family: 'Playfair Display', serif;
+            color: #b14d6e;
+            line-height: 1.6;
+            margin: 1.5rem 0;
+            max-height: 300px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .modal-message p {
+            margin-bottom: 12px;
+        }
+
+        .btn-modal {
+            background: #f9a8d4;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @keyframes popEffect {
+            0% { transform: translateY(0px) scale(1); opacity: 1; }
+            100% { transform: translateY(-60px) scale(1.3); opacity: 0; }
+        }
+
+        .pop-love {
+            position: fixed;
+            pointer-events: none;
+            font-size: 40px;
+            z-index: 1002;
+            animation: popEffect 0.4s ease-out forwards;
+        }
+
+        /* Game Over Message */
+        .gameover-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1.5rem 2.5rem;
+            border-radius: 2rem;
+            text-align: center;
+            z-index: 30;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 280px;
+        }
+
+        .gameover-message h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .gameover-message button {
+            background: #f9a8d4;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .score, .timer { font-size: 1.2rem; padding: 0.2rem 1rem; }
+            .btn-ulangi { padding: 8px 20px; font-size: 0.85rem; }
+            .photo-frame { width: 200px; height: 200px; }
+            .surprise-card { padding: 2rem 1.5rem; }
+            .btn-letter { padding: 1rem 1.8rem; font-size: 1rem; }
+            .halo-text { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- Landing Page -->
+<div id="landingPage" class="landing-page">
+    <div class="landing-card">
+        <div class="greeting">Halo sayangkuuu</div>
+        <div class="greeting" style="font-size: 1.2rem; font-family: 'Quicksand';">Aku buat ini khusus buat kamuu</div>
+        <button class="btn-start" id="startGameBtn">Mulai</button>
+        <p style="margin-top: 1rem; font-size: 0.8rem; color: #c96f8c;"></p>
+    </div>
+</div>
+
+<!-- Game Page -->
+<div id="gamePage" class="game-page">
+    <div class="game-header">
+        <div class="score">❤️ <span id="scoreDisplay">0</span> / 20</div>
+        <div class="timer" id="timerDisplay">⏱️ 30s</div>
+    </div>
+    <div class="game-container">
+        <div id="gameContainer"></div>
+    </div>
+    <div class="game-footer">
+        <button class="btn-ulangi" id="ulangiBtn"><i class="fas fa-redo-alt"></i> Ulangi Game</button>
+        <div style="margin-top: 8px;">
+            <div class="game-info"><i ></i>Ayooo semangat sayang pencet love nyaaaa yaaa cintakuu</div>
+        </div>
+    </div>
+</div>
+
+<!-- Surprise Page dengan animasi menarik -->
+<div id="surprisePage" class="surprise-page">
+    <div class="surprise-card">
+       
+        <!-- Hiasan bintang di sekitar -->
+        <div class="star-decoration" style="top: 10px; left: 20px;">⭐</div>
+        <div class="star-decoration" style="top: 15px; right: 25px;">💫</div>
+        <div class="star-decoration" style="bottom: 60px; left: 15px;">✨</div>
+        <div class="star-decoration" style="bottom: 80px; right: 20px;">🌟</div>
+        <div class="star-decoration" style="top: 50%; left: -10px;">💖</div>
+        <div class="star-decoration" style="top: 40%; right: -10px;">💗</div>
+        
+        <!-- Tulisan Halo Pangerankuuu -->
+        <div class="halo-text">
+             Halo Pangerankuuu 
+        </div>
+        <div class="subtitle-text">
+            Celamat malamm
+        </div>
+        
+        <div class="photo-frame">
+            <img src="sayangku.jpeg" alt="Romantic">
+        </div>
+        <button class="btn-letter" id="openLetterBtn">
+            <i class="fas fa-envelope-open-text"></i>
+            <span>Pencet ini yaa</span>
+        </button>
+    </div>
+</div>
+
+<!-- Game Over Message -->
+<div id="gameOverMsg" class="gameover-message">
+    <h3>Yaaaa waktuknyaa habis,bot wle</h3>
+    <p>Masa cmn dpet <span id="finalScore">0</span> dari 20,iww</p>
+    <button id="tryAgainBtn">Coba lagi yuu</button>
+</div>
+
+<!-- Loading Overlay -->
+<div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Loading....</div>
+</div>
+
+<!-- Modal Surat -->
+<div id="letterModal" class="modal">
+    <div class="modal-box">
+        
+        <div class="modal-message" id="modalMessage"></div>
+        <button class="btn-modal" id="nextMessageBtn">kalo udaa pencet ini jga</button>
+    </div>
+</div>
+
+<!-- ============ MUSIC MP3 ============ -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="risk it all.mp3" type="audio/mpeg">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // ==================== PESAN CINTA YANG SUDAH DIUBAH ====================
+    const letter1 = `
+        <p> <strong>HALOOO SAYANGGKU CELAMAT MALAMMMMM</strong> </p>
+        <p>aku mau bilang kalo aku beruntung sekali punya kamuuu, aku harap kamu gapernah ninggalin akuu yaa yaaa</p>
+        <p>disini aku benar-benar di buat jatuh cinta sama keindahan kamu sayang, kamu begitu sempurnaaa di mata akuuu</p>
+        <p>janji buat sama aku terus yaa sayangg??? pokoknya kau harus jadi milikku selamanya, gabole ada seorang pun yang milikin kamu walau cuma 1% bagian dari diri kamu aku ga relaaa</p>
+        <p>bahkan se helai rambut kamu pun aku gmau berbagi sama siapapun, pokoknya aku benar-benar di buat jatuh cinta sejatuh' nya sama kamu sayangg</p>
+        <p>aku jatuh cinta bukan cuman sama paras kamu tapi juga sama sifat kau yang selalu sabar ngadepin sifat ku yang gampang marahh ini hehehehehe</p>
+        
+    `;
+
+    const letter2 = `
+        <p> <strong>Terima kasih untuk kamu sayang...</strong> </p>
+        <p>intinya aku cuman pengen berterimakasih karna kamu sudah hadir dan warnai lagi hidup aku yang sempet abu-abu iniii</p>
+        <p>kamu udah berhasil buat aku senyum tiap hari, kamu juga selalu berusaha jaga mood ku yang berantakan ini hehe</p>
+        <p>entah kenapa, dan entah bagaimana aku bisa sayang banget ke kamu sayanggg, kayaknya kamu punya magis perekat yaaa</p>
+        <p>kayak lagu Jatuh Suka by Tulus "punya magis perekat yang sekuat itu" akxkjjajca aku mau nempel sama kamu teruss dehhh</p>
+        <p>kamu tu tiap hari selalu terlihat sempurnaaa di mata aku tanpa kurang sedikitpun</p>
+        <p> <strong>I LOVE U SAYANGKUU 🤍🤍🤍</strong> </p>
+        <p style="text-align: center;">~ Dari aku yang selalu menyayangimu pangerankuu</p>
+    `;
+
+    // ==================== GAME ====================
+    const gameContainer = document.getElementById('gameContainer');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const timerDisplay = document.getElementById('timerDisplay');
+    let currentScore = 0;
+    let gameActive = false;
+    let spawnInterval = null;
+    let fallIntervals = [];
+    let timeLeft = 30;
+    let timerInterval = null;
+    const TARGET_SCORE = 20;
+    const GAME_TIME = 30;
+
+    function getContainerSize() {
+        const rect = gameContainer.getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+    }
+
+    function createLove() {
+        if (!gameActive) return;
+        
+        const { width, height } = getContainerSize();
+        if (width === 0 || height === 0) return;
+        
+        const love = document.createElement('div');
+        love.className = 'love-item';
+        love.innerHTML = '❤️';
+        
+        const size = 40 + Math.random() * 25;
+        const maxLeft = width - size;
+        const leftPos = 15 + Math.random() * (maxLeft - 30);
+        love.style.left = leftPos + 'px';
+        love.style.top = '-60px';
+        love.style.fontSize = size + 'px';
+        
+        const speed = 1.5 + Math.random() * 2.2;
+        
+        gameContainer.appendChild(love);
+        
+        let currentTop = -60;
+        let lastTimestamp = performance.now();
+        
+        const fallInterval = setInterval(() => {
+            if (!gameActive || !love.parentNode) {
+                clearInterval(fallInterval);
+                return;
+            }
+            
+            const now = performance.now();
+            const delta = Math.min(16, now - lastTimestamp);
+            lastTimestamp = now;
+            
+            currentTop += speed * (delta / 16);
+            love.style.top = currentTop + 'px';
+            
+            const containerHeight = getContainerSize().height;
+            if (currentTop > containerHeight + 100) {
+                if (love.parentNode) love.remove();
+                clearInterval(fallInterval);
+                const idx = fallIntervals.indexOf(fallInterval);
+                if (idx > -1) fallIntervals.splice(idx, 1);
+            }
+        }, 16);
+        
+        fallIntervals.push(fallInterval);
+        
+        const catchHandler = (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            if (!gameActive) return;
+            
+            if (love.parentNode) love.remove();
+            clearInterval(fallInterval);
+            const idx = fallIntervals.indexOf(fallInterval);
+            if (idx > -1) fallIntervals.splice(idx, 1);
+            
+            currentScore++;
+            scoreDisplay.innerText = currentScore;
+            
+            const rect = love.getBoundingClientRect();
+            const pop = document.createElement('div');
+            pop.className = 'pop-love';
+            pop.innerHTML = '💖';
+            pop.style.left = (rect.left + rect.width/2 - 20) + 'px';
+            pop.style.top = (rect.top + rect.height/2 - 20) + 'px';
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 400);
+            
+            if (currentScore >= TARGET_SCORE) {
+                gameWin();
+            }
+        };
+        
+        love.addEventListener('click', catchHandler);
+        love.addEventListener('touchstart', catchHandler, { passive: false });
+    }
+    
+    function gameWin() {
+        if (!gameActive) return;
+        gameActive = false;
+        
+        if (spawnInterval) clearInterval(spawnInterval);
+        if (timerInterval) clearInterval(timerInterval);
+        for (let id of fallIntervals) {
+            clearInterval(id);
+        }
+        fallIntervals = [];
+        
+        const allLoves = document.querySelectorAll('.love-item');
+        allLoves.forEach(love => love.remove());
+        
+        showLoadingAndGoToSurprise();
+    }
+    
+    function gameLose() {
+        if (!gameActive) return;
+        gameActive = false;
+        
+        if (spawnInterval) clearInterval(spawnInterval);
+        if (timerInterval) clearInterval(timerInterval);
+        for (let id of fallIntervals) {
+            clearInterval(id);
+        }
+        fallIntervals = [];
+        
+        const allLoves = document.querySelectorAll('.love-item');
+        allLoves.forEach(love => love.remove());
+        
+        const gameOverMsg = document.getElementById('gameOverMsg');
+        document.getElementById('finalScore').innerText = currentScore;
+        gameOverMsg.style.display = 'flex';
+    }
+    
+    function showLoadingAndGoToSurprise() {
+        const loading = document.getElementById('loadingOverlay');
+        loading.style.display = 'flex';
+        
+        setTimeout(() => {
+            loading.style.display = 'none';
+            document.getElementById('gamePage').style.display = 'none';
+            document.getElementById('surprisePage').style.display = 'flex';
+        }, 1500);
+    }
+    
+    function startTimer() {
+        timeLeft = GAME_TIME;
+        timerDisplay.innerText = `⏱️ ${timeLeft}s`;
+        timerDisplay.classList.remove('warning');
+        
+        timerInterval = setInterval(() => {
+            if (!gameActive) return;
+            
+            timeLeft--;
+            timerDisplay.innerText = `⏱️ ${timeLeft}s`;
+            
+            if (timeLeft <= 5) {
+                timerDisplay.classList.add('warning');
+            }
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                gameLose();
+            }
+        }, 1000);
+    }
+    
+    function startGame() {
+        if (spawnInterval) clearInterval(spawnInterval);
+        if (timerInterval) clearInterval(timerInterval);
+        for (let id of fallIntervals) {
+            clearInterval(id);
+        }
+        fallIntervals = [];
+        
+        const allLoves = document.querySelectorAll('.love-item');
+        allLoves.forEach(love => love.remove());
+        
+        document.getElementById('gameOverMsg').style.display = 'none';
+        
+        currentScore = 0;
+        scoreDisplay.innerText = "0";
+        gameActive = true;
+        timerDisplay.innerText = `⏱️ ${GAME_TIME}s`;
+        timerDisplay.classList.remove('warning');
+        
+        startTimer();
+        
+        spawnInterval = setInterval(() => {
+            if (gameActive) {
+                createLove();
+            }
+        }, 550);
+        
+        for (let i = 0; i < 4; i++) {
+            setTimeout(() => {
+                if (gameActive) createLove();
+            }, i * 120);
+        }
+    }
+    
+    function stopGame() {
+        gameActive = false;
+        if (spawnInterval) clearInterval(spawnInterval);
+        if (timerInterval) clearInterval(timerInterval);
+        for (let id of fallIntervals) {
+            clearInterval(id);
+        }
+        fallIntervals = [];
+        const allLoves = document.querySelectorAll('.love-item');
+        allLoves.forEach(love => love.remove());
+    }
+
+    // ==================== MODAL ====================
+    let letterIndex = 1;
+    const modal = document.getElementById('letterModal');
+    const modalMessage = document.getElementById('modalMessage');
+    const nextBtn = document.getElementById('nextMessageBtn');
+
+    function showLetter1() {
+        modalMessage.innerHTML = letter1;
+        letterIndex = 1;
+        modal.style.display = 'flex';
+    }
+
+    function showLetter2() {
+        modalMessage.innerHTML = letter2;
+        letterIndex = 2;
+    }
+
+    function nextLetter() {
+        if (letterIndex === 1) {
+            showLetter2();
+        } else {
+            modal.style.display = 'none';
+            letterIndex = 1;
+        }
+    }
+
+    nextBtn.onclick = nextLetter;
+    
+    window.onclick = function(e) {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+            letterIndex = 1;
+        }
+    }
+
+    // ==================== MUSIC CONTROL ====================
+    const bgMusic = document.getElementById('bgMusic');
+    
+    bgMusic.volume = 0.25;
+    
+    function playMusic() {
+        bgMusic.play().catch(e => {
+            console.log("Music need user interaction first");
+            document.body.addEventListener('click', function playOnClick() {
+                bgMusic.play().catch(err => console.log("Still can't play"));
+                document.body.removeEventListener('click', playOnClick);
+            });
+        });
+    }
+
+    // ==================== INIT ====================
+    const startGameBtn = document.getElementById('startGameBtn');
+    const ulangiBtn = document.getElementById('ulangiBtn');
+    const openLetterBtn = document.getElementById('openLetterBtn');
+    const tryAgainBtn = document.getElementById('tryAgainBtn');
+    
+    startGameBtn.addEventListener('click', () => {
+        playMusic();
+        
+        document.getElementById('landingPage').style.display = 'none';
+        document.getElementById('gamePage').style.display = 'flex';
+        document.getElementById('surprisePage').style.display = 'none';
+        
+        startGame();
+        startFloatingHearts();
+    });
+    
+    ulangiBtn.addEventListener('click', () => {
+        document.getElementById('surprisePage').style.display = 'none';
+        document.getElementById('gamePage').style.display = 'flex';
+        document.getElementById('gameOverMsg').style.display = 'none';
+        startGame();
+    });
+    
+    tryAgainBtn.addEventListener('click', () => {
+        document.getElementById('gameOverMsg').style.display = 'none';
+        document.getElementById('gamePage').style.display = 'flex';
+        startGame();
+    });
+    
+    openLetterBtn.addEventListener('click', () => {
+        showLetter1();
+    });
+    
+    function startFloatingHearts() {
+        setInterval(() => {
+            const container = document.getElementById('floatingHearts');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (12 + Math.random() * 25) + 'px';
+            heart.style.animationDuration = (6 + Math.random() * 8) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }, 800);
+    }
+    
+    window.addEventListener('resize', () => {});
+    
+    startFloatingHearts();
+    
+    console.log("Game siap!");
+</script>
+</body>
+</html>
